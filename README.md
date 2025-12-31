@@ -22,7 +22,7 @@ This repository contains a standardized, engineering-focused workflow for collab
 └── commands/           # Custom slash commands
     ├── task.md         # /task [ID] - Start task from plan
     ├── finish.md       # /finish - Complete with lint & commit
-    └── plan.md         # /plan [feature] - Create implementation plan
+    └── impl-plan.md    # /impl-plan [feature] - Create implementation plan
 
 CLAUDE.md               # Project memory (read at session start)
 
@@ -71,7 +71,8 @@ This workflow uses `opusplan` model (configured in `.claude/settings.json`):
 
 | Command | Description |
 |---------|-------------|
-| `/plan [feature]` | Create implementation plan for a feature |
+| `/impl-plan [feature]` | Create implementation plan for a feature |
+| `/plan` | (Built-in) Show current session's plan |
 | `/task [ID]` | Start implementing a task from the plan |
 | `/finish` | Run linter, update status, generate commit |
 
