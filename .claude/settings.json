@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "**/node_modules/**",
+      "**/.pnpm-store/**",
+      "**/.npm/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/coverage/**",
+      "**/.next/**",
+      "**/.DS_Store",
+      "**/.env",
+      "**/.env.local",
+      "**/npm-debug.log*",
+      "**/yarn-debug.log*",
+      "**/yarn-error.log*",
+      "**/.idea/**",
+      "**/.vscode/**",
+      "**/*.swp"
+    ]
+  }
+}
