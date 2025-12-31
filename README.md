@@ -14,12 +14,31 @@ This repository contains a standardized, engineering-focused workflow for collab
 | **Code** | Normal Mode | Execute the approved plan incrementally |
 | **Commit** | Normal Mode | Lint, update status, commit changes |
 
+## Spec-Based Workflow (for Large Features)
+
+For new projects or large features, use the interview-first approach:
+
+```bash
+# 1. Create minimal spec file
+echo "# Feature: User Auth\n\n## Initial Ideas\n- OAuth2 login" > SPEC.md
+
+# 2. Let Claude interview you (40+ deep questions)
+> /interview SPEC.md
+
+# 3. Start new session to execute (clean context)
+claude --permission-mode plan
+> Read @SPEC.md and create implementation plan
+```
+
+This ensures systematic requirement gathering before coding.
+
 ## File Structure
 
 ```
 .claude/
 ├── settings.json       # Model (opusplan) and permissions
 └── commands/           # Custom slash commands
+    ├── interview.md    # /interview [spec] - Systematic requirement gathering
     ├── task.md         # /task [ID] - Start task from plan
     ├── finish.md       # /finish - Complete with lint & commit
     └── impl-plan.md    # /impl-plan [feature] - Create implementation plan
@@ -71,16 +90,16 @@ This workflow uses `opusplan` model (configured in `.claude/settings.json`):
 
 | Command | Description |
 |---------|-------------|
+| `/interview [spec]` | Systematic requirement gathering via Q&A |
 | `/impl-plan [feature]` | Create implementation plan for a feature |
-| `/plan` | (Built-in) Show current session's plan |
 | `/task [ID]` | Start implementing a task from the plan |
 | `/finish` | Run linter, update status, generate commit |
 
 ## Setup for New Projects
 
 1. **Copy Files**: Copy `CLAUDE.md`, `.claude/`, and `workflow_docs/` to your project root
-2. **Initialize**: Replace placeholders (`[PROJECT_NAME]`, `[TECH_STACK]`, `[DOCS_DIR]`)
-3. **Configure**: Fill out `workflow_docs/ARCHITECTURE.md` with your decisions
+2. **Configure CLAUDE.md**: Update tech stack and common commands for your project
+3. **Configure Architecture**: Fill out `workflow_docs/ARCHITECTURE.md` with your decisions
 4. **Start**: Run `claude --permission-mode plan` to begin exploring
 
 ## References
