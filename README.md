@@ -1,61 +1,92 @@
 # Document-Driven Development Workflow (Claude Code)
 
-This repository contains a standardized, engineering-focused workflow for collaborating with **Claude Code CLI**. It is designed to move away from "vibe coding" toward a rigorous **Documentation-Driven Development (DDD)** approach.
+This repository contains a standardized, engineering-focused workflow for collaborating with **Claude Code CLI**, following [Anthropic's official best practices](https://www.anthropic.com/engineering/claude-code-best-practices).
 
-## Core Philosophy
-1.  **Plan First**: Every change starts with an entry in an Implementation Plan.
-2.  **Context-Rich**: Claude is explicitly directed to PRDs and UI designs before writing code.
-3.  **Verification-Driven**: Mock data or tests are updated *before* the component implementation.
-4.  **Automated Quality**: Linting and status updates are baked into the workflow.
+## Core Philosophy: Explore → Plan → Code → Commit
+
+> "Steps #1-#2 are crucial—without them, Claude tends to jump straight to coding a solution."
+> — Anthropic Engineering
+
+| Phase | Mode | Purpose |
+|-------|------|---------|
+| **Explore** | Plan Mode | Research codebase, read PRDs and mockups |
+| **Plan** | Plan Mode | Design implementation with `ultrathink:` |
+| **Code** | Normal Mode | Execute the approved plan incrementally |
+| **Commit** | Normal Mode | Lint, update status, commit changes |
 
 ## File Structure
 
 ```
 .claude/
-├── settings.json       # Permissions and Claude Code configuration
+├── settings.json       # Model (opusplan) and permissions
 └── commands/           # Custom slash commands
-    ├── task.md         # /task [ID] - Start a task from implementation plan
-    └── finish.md       # /finish - Complete task with lint and commit
+    ├── task.md         # /task [ID] - Start task from plan
+    ├── finish.md       # /finish - Complete with lint & commit
+    └── plan.md         # /plan [feature] - Create implementation plan
 
 CLAUDE.md               # Project memory (read at session start)
 
 workflow_docs/
-├── SOP.md              # Standard Operating Procedure
+├── SOP.md              # Standard Operating Procedure (detailed guide)
 ├── ARCHITECTURE.md     # Architecture Decision Records
 └── custom_prompts.md   # Prompt library for common scenarios
 ```
 
-### 1. `CLAUDE.md` (Project Memory)
-Claude reads this file at the start of every session. It defines:
-- Project metadata and tech stack.
-- Paths to the primary implementation plan and architecture docs.
-- High-level coding standards and rules.
+## Quick Start
 
-### 2. `.claude/settings.json` (Configuration)
-Configures Claude Code CLI behavior:
-- **Permissions**: Defines a global ignore list (`node_modules`, `build`, etc.) to save tokens and protect sensitive files.
+### 1. Enter Plan Mode
+```
+Press Shift+Tab twice → "⏸ plan mode on"
+```
 
-### 3. `.claude/commands/` (Slash Commands)
-Custom slash commands as Markdown files with YAML frontmatter:
-- **`/task [ID]`**: Read implementation plan, locate task, check PRD/UI, prepare mock data.
-- **`/finish`**: Run linter, update plan status, generate commit message.
+Or start with Plan Mode:
+```bash
+claude --permission-mode plan
+```
 
-### 4. `workflow_docs/` (Knowledge Base)
-- **`SOP.md`**: The Standard Operating Procedure for daily development.
-- **`ARCHITECTURE.md`**: An ADR (Architecture Decision Record) template to track design choices.
-- **`custom_prompts.md`**: A library of optimized prompts for common scenarios.
+### 2. Explore & Plan
+```
+> Read the auth module and explain how it works
+> ultrathink: design a plan for adding OAuth2 support
+```
+
+### 3. Exit Plan Mode & Implement
+```
+Press Shift+Tab → Returns to normal mode
+> /task 1
+```
+
+### 4. Finish & Commit
+```
+> /finish
+```
+
+## Model Configuration
+
+This workflow uses `opusplan` model (configured in `.claude/settings.json`):
+- **Plan Mode**: Uses Opus for superior reasoning
+- **Execution Mode**: Automatically switches to Sonnet for efficient coding
+
+## Slash Commands
+
+| Command | Description |
+|---------|-------------|
+| `/plan [feature]` | Create implementation plan for a feature |
+| `/task [ID]` | Start implementing a task from the plan |
+| `/finish` | Run linter, update status, generate commit |
 
 ## Setup for New Projects
 
-1.  **Copy Files**: Copy `CLAUDE.md`, `.claude/`, and `workflow_docs/` to your project root.
-2.  **Initialize**: Replace placeholders like `[PROJECT_NAME]`, `[TECH_STACK]`, and `[DOCS_DIR]` in all files.
-3.  **Define Architecture**: Fill out `workflow_docs/ARCHITECTURE.md` with your project's technical decisions.
-4.  **Start Coding**: Open Claude Code and use the slash commands.
+1. **Copy Files**: Copy `CLAUDE.md`, `.claude/`, and `workflow_docs/` to your project root
+2. **Initialize**: Replace placeholders (`[PROJECT_NAME]`, `[TECH_STACK]`, `[DOCS_DIR]`)
+3. **Configure**: Fill out `workflow_docs/ARCHITECTURE.md` with your decisions
+4. **Start**: Run `claude --permission-mode plan` to begin exploring
 
-## Common Commands
+## References
 
-- `/task [ID]`: Claude reads the plan, PRD, and UI, then prepares the mock/verification layer.
-- `/finish`: Claude runs linting, updates the plan status, and generates a structured commit message.
+- [Claude Code Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
+- [Plan Mode Documentation](https://code.claude.com/docs/en/common-workflows#how-to-use-plan-mode)
+- [Model Configuration](https://code.claude.com/docs/en/model-config)
 
 ---
-*Created to optimize the interaction between human developers and AI coding agents.*
+*Optimized for the Explore → Plan → Code → Commit workflow.*

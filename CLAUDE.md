@@ -4,11 +4,36 @@
 - **Primary Plan**: `[DOCS_DIR]/implementation_plan.md`
 - **Architecture**: `workflow_docs/ARCHITECTURE.md` (Read this for design decisions)
 
-## Standard Workflow
-1. **Task Initialization**: Use `/task [id]` logic to sync with the Implementation Plan.
-2. **Context Gathering**: Always check PRDs in `[DOCS_DIR]/` and UI mockups in `[DOCS_DIR]/UI/`.
-3. **Quality Control**: Run `npm run lint` or `eslint` before every commit.
-4. **Completion**: Update the Task ID in the implementation plan to `[x]`, and generate a structured commit message.
+## Recommended Workflow: Explore → Plan → Code → Commit
+
+### 1. Explore (Research Phase)
+- Read relevant files, PRDs, and UI mockups before coding
+- Use Plan Mode (`Shift+Tab` twice) to safely analyze codebase
+- Ask Claude to understand existing patterns without making changes
+
+### 2. Plan (Design Phase)
+- Stay in Plan Mode for complex tasks
+- Use `ultrathink:` prefix for deep analysis on architectural decisions
+- Create detailed implementation plan before writing code
+- Example: `ultrathink: design a migration plan for [feature]`
+
+### 3. Code (Implementation Phase)
+- Exit Plan Mode (`Shift+Tab`) to enable file editing
+- Implement incrementally, following the approved plan
+- Use `/task [ID]` to sync with implementation plan
+
+### 4. Commit (Finalization Phase)
+- Run linter: `npm run lint` or `eslint`
+- Update task status in implementation plan
+- Use `/finish` to complete and commit
+
+## Plan Mode Quick Reference
+| Action | Command |
+|--------|---------|
+| Enter Plan Mode | `Shift+Tab` (twice) |
+| Exit Plan Mode | `Shift+Tab` (once) |
+| Deep thinking | `ultrathink: [prompt]` |
+| Start with Plan Mode | `claude --permission-mode plan` |
 
 ## Coding Standards
 - Follow existing patterns in project directories.
@@ -18,3 +43,4 @@
 ## Rules
 - **Rule**: Always ask for clarification if the PRD and UI mockup have conflicting information.
 - **Rule**: Ensure new components are responsive and adhere to the project's visual style guide.
+- **Rule**: For complex multi-file changes, use Plan Mode first to design the approach.

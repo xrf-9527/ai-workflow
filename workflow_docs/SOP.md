@@ -1,24 +1,146 @@
 # Claude Code Workflow SOP (Standard Operating Procedure)
 
-This document outlines the optimized "文档驱动开发" (Documentation-Driven Development) workflow for the **[PROJECT_NAME]**.
+This document outlines the **Explore → Plan → Code → Commit** workflow, following Anthropic's official best practices.
 
-## 1. Session Start (Task Initialization)
-Instead of manually listing all file paths, use a standardized prompt:
-- **Action**: Locate the current task ID from the `[Implementation Plan].md`.
-- **Command**: `Please start task [ID]. Read the plan, check the corresponding PRD and UI mockup, and summarize the implementation strategy.`
+## Overview: Why Plan Mode Matters
 
-## 2. Contextual Development
-- **UI First**: Before coding a component, ask Claude to describe the UI from the design file (PNG/Figma export) to ensure it "sees" the same margins and colors you do.
-- **Incremental Implementation**: Break large tasks into smaller "commits".
-- **Visual Feedback (视觉反馈)**: Use specific terms like "increase right padding by 8px" or "match the primary color from the design".
+> "Steps #1-#2 are crucial—without them, Claude tends to jump straight to coding a solution."
+> — Anthropic Engineering Best Practices
 
-## 3. The "Finish Line" Protocol
-For every completed sub-task:
-1.  **Lint**: Run `eslint --fix [modified_files]` (or project specific linter).
-2.  **Verify**: Check if mock data matches the API spec.
-3.  **Plan Update**: Mark the task as done in the implementation plan file.
-4.  **Commit**: Let Claude write the commit message using the structure established in previous sessions.
+Plan Mode separates research from execution, enabling safer and more thorough development.
 
-## 4. Maintenance
-- Regularly update `CLAUDE.md` if tech stack or key paths change.
-- Use `/clear` to reset context if the conversation becomes too long or confusing.
+---
+
+## Phase 1: Explore (Research)
+
+**Goal**: Understand the codebase and requirements before making changes.
+
+### Activate Plan Mode
+```
+Press Shift+Tab twice → Shows "⏸ plan mode on"
+```
+
+Or start a new session in Plan Mode:
+```bash
+claude --permission-mode plan
+```
+
+### What to do
+- Read relevant files, PRDs in `[DOCS_DIR]/`, and UI mockups
+- Ask Claude to explain existing patterns
+- Identify dependencies and potential risks
+
+### Example prompts
+```
+> Read the authentication module and explain how sessions are managed.
+> What files would be affected if we add OAuth2 support?
+```
+
+---
+
+## Phase 2: Plan (Design)
+
+**Goal**: Create a detailed implementation plan before writing code.
+
+### Use Extended Thinking for Complex Decisions
+```
+> ultrathink: design a migration plan for adding OAuth2 authentication
+```
+
+### Iterate on the Plan
+- Ask clarifying questions
+- Request alternatives
+- Validate assumptions
+
+### Example prompts
+```
+> What are the tradeoffs between JWT and session-based auth?
+> Create a step-by-step plan for implementing this feature.
+> What about backward compatibility with existing users?
+```
+
+### Optional: Save the Plan
+```
+> Write this plan to docs/plans/oauth2-migration.md
+```
+
+---
+
+## Phase 3: Code (Implementation)
+
+**Goal**: Execute the approved plan incrementally.
+
+### Exit Plan Mode
+```
+Press Shift+Tab → Returns to normal mode
+```
+
+### Use Task Commands
+```
+/task [ID]   → Start implementing a specific task from the plan
+```
+
+### Best Practices
+- Implement one step at a time
+- Verify each step before moving on
+- Use mock data in `mock/` for frontend-only development
+
+---
+
+## Phase 4: Commit (Finalization)
+
+**Goal**: Validate, document, and commit changes.
+
+### Run the Finish Command
+```
+/finish
+```
+
+This will:
+1. Run linter (`eslint --fix`)
+2. Update task status in implementation plan
+3. Generate a structured commit message
+
+### Manual Steps (if needed)
+```bash
+npm run lint
+git add .
+git commit -m "feat: add OAuth2 authentication support"
+```
+
+---
+
+## Model Configuration
+
+### Recommended: Use `opusplan`
+
+The `opusplan` model automatically switches between:
+- **Opus** in Plan Mode (superior reasoning)
+- **Sonnet** in execution mode (efficient code generation)
+
+```bash
+# Start with opusplan
+claude --model opusplan
+
+# Or configure in settings
+# .claude/settings.json → "model": "opusplan"
+```
+
+---
+
+## Quick Reference
+
+| Phase | Mode | Key Action |
+|-------|------|------------|
+| Explore | Plan Mode | `Shift+Tab` twice, read files |
+| Plan | Plan Mode | `ultrathink:` for deep analysis |
+| Code | Normal Mode | `Shift+Tab` to exit, `/task [ID]` |
+| Commit | Normal Mode | `/finish` or `/commit` |
+
+---
+
+## Maintenance
+
+- Update `CLAUDE.md` if tech stack or key paths change
+- Use `/clear` to reset context if conversation becomes too long
+- Regularly review and update the implementation plan

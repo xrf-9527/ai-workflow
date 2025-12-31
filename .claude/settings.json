@@ -1,4 +1,5 @@
 {
+  "model": "opusplan",
   "permissions": {
     "deny": [
       "**/node_modules/**",
